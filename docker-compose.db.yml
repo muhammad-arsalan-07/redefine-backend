@@ -1,0 +1,80 @@
+version: '3.9'
+
+# Local SQL engines for development and migration tests. Passwords are supplied
+# from the environment (for example, via `docker compose --env-file .env`)
+# and must never be committed.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: redefine-mysql
+    restart: unless-stopped
+    ports:
+      - '3309:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: redefine_dev
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mysql-84:
+    image: mysql:8.4
+    container_name: redefine-mysql-84
+    restart: unless-stopped
+    ports:
+      - '3310:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_84_ROOT_PASSWORD:?set MYSQL_84_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: redefine_dev
+    volumes:
+      - mysql_84_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mariadb-1011:
+    image: mariadb:10.11
+    container_name: redefine-mariadb-1011
+    restart: unless-stopped
+    ports:
+      - '3307:3306'
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_1011_ROOT_PASSWORD:?set MARIADB_1011_ROOT_PASSWORD in .env}
+      MARIADB_DATABASE: redefine_dev
+    volumes:
+      - mariadb_1011_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mariadb-114:
+    image: mariadb:11.4
+    container_name: redefine-mariadb-114
+    restart: unless-stopped
+    ports:
+      - '3308:3306'
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_114_ROOT_PASSWORD:?set MARIADB_114_ROOT_PASSWORD in .env}
+      MARIADB_DATABASE: redefine_dev
+    volumes:
+      - mariadb_114_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
+  mysql_84_data:
+    name: redefine_mysql_84_data
+  mariadb_1011_data:
+  mariadb_114_data:

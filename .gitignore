@@ -1,0 +1,35 @@
+# Environment files (examples are tracked)
+.env
+.env.*
+.env.example
+.env.production.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+src/generated/
+*.tsbuildinfo
+
+# Test and coverage artifacts
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+*.lcov
+
+# Logs, caches, editor and OS files
+*.log
+.cache/
+.DS_Store
+.idea/
+.vscode/
+
+# Deployment and backup artifacts
+.vercel/
+backups/
+*.bak
+*.backup
+*.dump
+*.sql.gz

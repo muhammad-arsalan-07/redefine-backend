@@ -1,0 +1,130 @@
+﻿# TypeScript full-config baseline (Phase M1)
+
+**Historical note:** This file records the pre-split/combined-project state or phase evidence. Paths, counts and commands referring to `frontend/` or `backend/` are retained only as historical context and are not current setup instructions for this backend-only repository.
+
+Command: `node ./node_modules/typescript/bin/tsc --noEmit -p tsconfig.json` from `backend/`.
+Result: EXIT=1, 43 errors. `node ./node_modules/typescript/bin/tsc --noEmit -p tsconfig.build.json` passes with EXIT=0.
+
+Classification: every baseline error is in an existing test/spec file; no application source file fails. `src/**/*.spec.ts` files are unit/spec files; `test/**` files are e2e specs.
+
+| # | File | Line | Code | Scope |
+|---|------|------|------|-------|
+| 1 | src/common/utils/build-list-query.spec.ts | 34 | TS7053 | unit/spec (under src) |
+| 2 | src/database/schemas.spec.ts | 122 | TS2339 | unit/spec (under src) |
+| 3 | src/database/schemas.spec.ts | 123 | TS2339 | unit/spec (under src) |
+| 4 | src/database/schemas.spec.ts | 144 | TS2352 | unit/spec (under src) |
+| 5 | src/database/schemas.spec.ts | 228 | TS2769 | unit/spec (under src) |
+| 6 | src/database/schemas.spec.ts | 238 | TS2339 | unit/spec (under src) |
+| 7 | src/database/schemas.spec.ts | 239 | TS2339 | unit/spec (under src) |
+| 8 | src/database/schemas.spec.ts | 270 | TS2769 | unit/spec (under src) |
+| 9 | src/database/schemas.spec.ts | 281 | TS2339 | unit/spec (under src) |
+| 10 | src/database/schemas.spec.ts | 284 | TS2339 | unit/spec (under src) |
+| 11 | src/database/schemas.spec.ts | 289 | TS2769 | unit/spec (under src) |
+| 12 | src/database/schemas.spec.ts | 295 | TS2769 | unit/spec (under src) |
+| 13 | src/database/schemas.spec.ts | 303 | TS2769 | unit/spec (under src) |
+| 14 | src/database/schemas.spec.ts | 335 | TS2352 | unit/spec (under src) |
+| 15 | src/database/schemas.spec.ts | 395 | TS2352 | unit/spec (under src) |
+| 16 | src/programs/programs.schema.spec.ts | 67 | TS2339 | unit/spec (under src) |
+| 17 | src/programs/programs.schema.spec.ts | 68 | TS2339 | unit/spec (under src) |
+| 18 | src/scripts/migrate-institutes.spec.ts | 2 | TS2614 | unit/spec (under src) |
+| 19 | src/scripts/migrate-institutes.spec.ts | 77 | TS7006 | unit/spec (under src) |
+| 20 | src/scripts/migrate-institutes.spec.ts | 113 | TS7006 | unit/spec (under src) |
+| 21 | src/scripts/migrate-institutes.spec.ts | 185 | TS7006 | unit/spec (under src) |
+| 22 | test/auth.e2e-spec.ts | 9 | TS2724 | e2e test |
+| 23 | test/auth.e2e-spec.ts | 36 | TS2322 | e2e test |
+| 24 | test/auth.e2e-spec.ts | 65 | TS2769 | e2e test |
+| 25 | test/auth.e2e-spec.ts | 121 | TS2352 | e2e test |
+| 26 | test/auth.e2e-spec.ts | 271 | TS2352 | e2e test |
+| 27 | test/contact-messages.e2e-spec.ts | 13 | TS2724 | e2e test |
+| 28 | test/contact-messages.e2e-spec.ts | 54 | TS2322 | e2e test |
+| 29 | test/contact-messages.e2e-spec.ts | 72 | TS2345 | e2e test |
+| 30 | test/contact-messages.e2e-spec.ts | 129 | TS2345 | e2e test |
+| 31 | test/contact-messages.e2e-spec.ts | 130 | TS2345 | e2e test |
+| 32 | test/dashboard.e2e-spec.ts | 141 | TS2769 | e2e test |
+| 33 | test/dashboard.e2e-spec.ts | 158 | TS2769 | e2e test |
+| 34 | test/dashboard.e2e-spec.ts | 174 | TS2769 | e2e test |
+| 35 | test/institute-applications.e2e-spec.ts | 82 | TS2345 | e2e test |
+| 36 | test/institute-applications.e2e-spec.ts | 130 | TS2345 | e2e test |
+| 37 | test/institute-applications.e2e-spec.ts | 131 | TS2345 | e2e test |
+| 38 | test/institute-applications.e2e-spec.ts | 142 | TS2345 | e2e test |
+| 39 | test/institute-auth.e2e-spec.ts | 247 | TS2352 | e2e test |
+| 40 | test/institute-auth.e2e-spec.ts | 437 | TS2352 | e2e test |
+| 41 | test/institute-auth.e2e-spec.ts | 584 | TS2345 | e2e test |
+| 42 | test/institute-programs.e2e-spec.ts | 167 | TS2353 | e2e test |
+| 43 | test/institute-programs.e2e-spec.ts | 186 | TS2339 | e2e test |
+
+## Exact compiler output
+
+```text
+src/common/utils/build-list-query.spec.ts(34,19): error TS7053: Element implicitly has an 'any' type because expression of type '0' can't be used to index type '{}'.
+  Property '0' does not exist on type '{}'.
+src/database/schemas.spec.ts(122,20): error TS2339: Property 'createdAt' does not exist on type 'Document<unknown, {}, Admin, {}, DefaultSchemaOptions> & Admin & { _id: ObjectId; } & { __v: number; } & { id: string; }'.
+src/database/schemas.spec.ts(123,20): error TS2339: Property 'updatedAt' does not exist on type 'Document<unknown, {}, Admin, {}, DefaultSchemaOptions> & Admin & { _id: ObjectId; } & { __v: number; } & { id: string; }'.
+src/database/schemas.spec.ts(144,20): error TS2352: Conversion of type 'Admin & { _id: ObjectId; } & { __v: number; }' to type 'Record<string, unknown>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Index signature for type 'string' is missing in type 'Admin & { _id: ObjectId; } & { __v: number; }'.
+src/database/schemas.spec.ts(228,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '"institute"' is not assignable to type 'RegExp | RegistrationType | undefined'.
+src/database/schemas.spec.ts(238,24): error TS2339: Property 'organizationName' does not exist on type 'never'.
+src/database/schemas.spec.ts(239,24): error TS2339: Property 'fullName' does not exist on type 'never'.
+src/database/schemas.spec.ts(270,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '"institute"' is not assignable to type 'RegExp | RegistrationType | undefined'.
+src/database/schemas.spec.ts(281,61): error TS2339: Property '_id' does not exist on type 'never'.
+src/database/schemas.spec.ts(284,32): error TS2339: Property 'toJSON' does not exist on type 'never'.
+src/database/schemas.spec.ts(289,33): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '{ email: string; registrationType: string; fullName: string; phone: string; city: string; expertise: string; yearsOfExperience: number; qualifications: string; introduction: string; consentAccepted: boolean; }' is not assignable to parameter of type '{ registrationType?: RegExp | RegistrationType | undefined; fullName?: string | RegExp | undefined; email?: string | RegExp | undefined; ... 19 more ...; _id?: ObjectIdQueryTypeCasting | undefined; }'.
+      Types of property 'registrationType' are incompatible.
+        Type 'string' is not assignable to type 'RegExp | RegistrationType | undefined'.
+src/database/schemas.spec.ts(295,29): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '{ email: string; registrationType: string; fullName: string; phone: string; city: string; expertise: string; yearsOfExperience: number; qualifications: string; introduction: string; consentAccepted: boolean; }' is not assignable to parameter of type '{ registrationType?: RegExp | RegistrationType | undefined; fullName?: string | RegExp | undefined; email?: string | RegExp | undefined; ... 19 more ...; _id?: ObjectIdQueryTypeCasting | undefined; }'.
+      Types of property 'registrationType' are incompatible.
+        Type 'string' is not assignable to type 'RegExp | RegistrationType | undefined'.
+src/database/schemas.spec.ts(303,11): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '"institute"' is not assignable to type 'RegExp | RegistrationType | undefined'.
+src/database/schemas.spec.ts(335,20): error TS2352: Conversion of type 'InstituteApplication & { _id: ObjectId; } & { __v: number; }' to type 'Record<string, unknown>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Index signature for type 'string' is missing in type 'InstituteApplication & { _id: ObjectId; } & { __v: number; }'.
+src/database/schemas.spec.ts(395,20): error TS2352: Conversion of type 'InstituteApplication & { _id: ObjectId; } & { __v: number; }' to type 'Record<string, unknown>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Index signature for type 'string' is missing in type 'InstituteApplication & { _id: ObjectId; } & { __v: number; }'.
+src/programs/programs.schema.spec.ts(67,20): error TS2339: Property 'createdAt' does not exist on type 'Document<unknown, {}, Program, {}, DefaultSchemaOptions> & Program & { _id: ObjectId; } & { __v: number; } & { id: string; }'.
+src/programs/programs.schema.spec.ts(68,20): error TS2339: Property 'updatedAt' does not exist on type 'Document<unknown, {}, Program, {}, DefaultSchemaOptions> & Program & { _id: ObjectId; } & { __v: number; } & { id: string; }'.
+src/scripts/migrate-institutes.spec.ts(2,42): error TS2614: Module '"mongoose"' has no exported member 'Db'. Did you mean to use 'import Db from "mongoose"' instead?
+src/scripts/migrate-institutes.spec.ts(77,63): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/scripts/migrate-institutes.spec.ts(113,10): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/scripts/migrate-institutes.spec.ts(185,63): error TS7006: Parameter 'item' implicitly has an 'any' type.
+test/auth.e2e-spec.ts(9,10): error TS2724: '"../src/auth/password-policy.js"' has no exported member named 'ARG2_OPTIONS'. Did you mean 'ARGON2_OPTIONS'?
+test/auth.e2e-spec.ts(36,5): error TS2322: Type 'Buffer<ArrayBufferLike>' is not assignable to type 'string'.
+test/auth.e2e-spec.ts(65,7): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type 'string | Buffer<ArrayBufferLike>' is not assignable to type 'string | RegExp | undefined'.
+      Type 'Buffer<ArrayBufferLike>' is not assignable to type 'string | RegExp | undefined'.
+test/auth.e2e-spec.ts(121,28): error TS2352: Conversion of type 'string' to type 'string[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+test/auth.e2e-spec.ts(271,27): error TS2352: Conversion of type 'string' to type 'string[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+test/contact-messages.e2e-spec.ts(13,10): error TS2724: '"../src/auth/password-policy.js"' has no exported member named 'ARG2_OPTIONS'. Did you mean 'ARGON2_OPTIONS'?
+test/contact-messages.e2e-spec.ts(54,5): error TS2322: Type 'Buffer<ArrayBufferLike>' is not assignable to type 'string'.
+test/contact-messages.e2e-spec.ts(72,13): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | object | undefined'.
+test/contact-messages.e2e-spec.ts(129,51): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | object | undefined'.
+test/contact-messages.e2e-spec.ts(130,29): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | object | undefined'.
+test/dashboard.e2e-spec.ts(141,7): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Object literal may only specify known properties, and 'createdAt' does not exist in type '{ registrationType?: RegExp | RegistrationType | undefined; fullName?: string | RegExp | undefined; email?: string | RegExp | undefined; ... 19 more ...; _id?: ObjectIdQueryTypeCasting | undefined; }'.
+test/dashboard.e2e-spec.ts(158,7): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Object literal may only specify known properties, and 'createdAt' does not exist in type '{ companyName?: string | RegExp | undefined; companyNameKey?: string | RegExp | undefined; contactPersonName?: string | RegExp | undefined; email?: string | RegExp | undefined; ... 19 more ...; _id?: ObjectIdQueryTypeCasting | undefined; }'.
+test/dashboard.e2e-spec.ts(174,7): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Object literal may only specify known properties, and 'createdAt' does not exist in type '{ name?: string | RegExp | undefined; email?: string | RegExp | undefined; phone?: string | RegExp | undefined; subject?: string | RegExp | undefined; ... 5 more ...; _id?: ObjectIdQueryTypeCasting | undefined; }'.
+test/institute-applications.e2e-spec.ts(82,13): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | object | undefined'.
+test/institute-applications.e2e-spec.ts(130,51): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | object | undefined'.
+test/institute-applications.e2e-spec.ts(131,29): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | object | undefined'.
+test/institute-applications.e2e-spec.ts(142,68): error TS2345: Argument of type '{} | null' is not assignable to parameter of type 'string | object | undefined'.
+  Type 'null' is not assignable to type 'string | object | undefined'.
+test/institute-auth.e2e-spec.ts(247,29): error TS2352: Conversion of type 'string' to type 'string[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+test/institute-auth.e2e-spec.ts(437,24): error TS2352: Conversion of type 'string' to type 'string[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+test/institute-auth.e2e-spec.ts(584,17): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | object | undefined'.
+test/institute-programs.e2e-spec.ts(167,7): error TS2353: Object literal may only specify known properties, and 'companyName' does not exist in type 'SeedInstituteOptions'.
+test/institute-programs.e2e-spec.ts(186,28): error TS2339: Property 'companyName' does not exist on type 'SeedInstituteOptions'.
+```
